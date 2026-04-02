@@ -1,0 +1,81 @@
+/* Base */
+* { box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; }
+
+/* Sidebar nav items */
+.nav-item { color: #8892A4; }
+.nav-item:hover { background: #1E2433; color: #fff; }
+.nav-item.active { background: #C6F135; color: #0D0F14; font-weight: 600; }
+.nav-item.active svg path, .nav-item.active svg rect { fill: #0D0F14; }
+
+/* Summary card entrance */
+.summary-card {
+  animation: fadeUp 0.5s ease both;
+}
+.summary-card:nth-child(2) { animation-delay: 0.07s; }
+.summary-card:nth-child(3) { animation-delay: 0.14s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Trend period buttons */
+.trend-btn { color: #8892A4; }
+.trend-btn:hover { background: #1E2433; color: #fff; }
+.trend-btn.active { background: #C6F135; color: #0D0F14; font-weight: 600; }
+
+/* Page transitions */
+.page { animation: pageIn 0.25s ease; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Transaction row */
+.tx-row { transition: background 0.15s; }
+.tx-row:hover { background: rgba(30,36,51,0.5); }
+
+/* Category badge */
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Modal animation */
+.animate-in {
+  animation: modalIn 0.2s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Insight cards */
+.insight-card {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1E2433; border-radius: 2px; }
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main-content { margin-left: 0 !important; }
+}
+
+/* Date input dark */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+select option { background: #161923; color: white; }
